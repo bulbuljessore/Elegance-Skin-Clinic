@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F5F1;color:#16120F;font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+a{color:#16120F;text-decoration:none;transition:color .3s ease,border-color .3s ease,opacity .3s ease}
+a:hover{color:#9E7B6B}
+::selection{background:#16120F;color:#F8F5F1}
+input,textarea,button{font-family:inherit;color:inherit}
+input::placeholder,textarea::placeholder{color:#AAA097}
+img{max-width:100%}
+[data-htrack]::-webkit-scrollbar{display:none}
+@media (max-width:640px){
+  [data-hpin] h2{font-size:28px}
+  [data-tcard]{width:min(84vw,340px)}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+</helmet>
+
+<div ref="{{ rootRef }}" id="top" style="background:#F8F5F1;color:#16120F;font-family:'Jost',system-ui,sans-serif;font-weight:300;overflow-x:hidden">
+
+  <div data-headwrap="1" style="position:fixed;top:0;left:0;right:0;z-index:70">
+    <div data-topbar="1" style="background:#16120F;color:#B5A99E;overflow:hidden">
+      <div style="max-width:1440px;margin:0 auto;padding:9px clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase">
+        <span data-topitem="1">51 Thomson Street, Belmont VIC 3216</span>
+        <span data-topitem="1" style="color:#9A8E84">Monday to Saturday · By appointment</span>
+        <span style="display:flex;gap:22px;align-items:center">
+          <a href="tel:0342120320" style="color:#F5F0EA">03 4212 0320</a>
+          <a data-topitem="1" href="mailto:rhonda@eleganceskinclinic.com.au" style="color:#B5A99E">rhonda@eleganceskinclinic.com.au</a>
+        </span>
+      </div>
+    </div>
+
+    <header data-nav="1" style="position:relative;background:rgba(248,245,241,0.42);backdrop-filter:blur(10px);border-bottom:1px solid rgba(230,220,209,0.5);transition:background .4s ease,border-color .4s ease">
+      <div data-navrow="1" style="max-width:1440px;margin:0 auto;padding:14px clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <nav data-desk="1" style="display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;white-space:nowrap">
+          <div data-dd-host="1" style="position:relative">
+            <button type="button" data-dd-btn="1" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:0;padding:8px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease" style-hover="color:#9E7B6B;border-color:#9E7B6B">Treatments <span data-dd-caret="1" style="display:block;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .35s ease"></span></button>
+          </div>
+          <a href="#approach" style="padding:8px 0;border-bottom:1px solid transparent" style-hover="border-color:#9E7B6B;color:#9E7B6B">Approach</a>
+          <a href="#words" style="padding:8px 0;border-bottom:1px solid transparent" style-hover="border-color:#9E7B6B;color:#9E7B6B">Clients</a>
+        </nav>
+
+        <a href="#top" data-logolink="1" style="display:flex;justify-content:center;align-items:center;grid-column:2">
+          <img data-logo="1" src="uploads/elegance-logo-lotus-black.png" alt="Elegance Skin Clinic, Belmont Geelong" style="height:clamp(46px,4.6vw,62px);width:auto;display:block;transition:height .45s cubic-bezier(.22,1,.36,1)">
+        </a>
+
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.8vw,26px)">
+          <a data-desk-wide="1" href="#visit" style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;padding:8px 0;border-bottom:1px solid transparent;white-space:nowrap" style-hover="border-color:#9E7B6B;color:#9E7B6B">Visit</a>
+          <a data-desk-wide="1" href="#faq" style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;padding:8px 0;border-bottom:1px solid transparent;white-space:nowrap" style-hover="border-color:#9E7B6B;color:#9E7B6B">Questions</a>
+          <button type="button" data-book-open="1" onClick="{{ openBook }}" style="display:inline-flex;align-items:center;gap:11px;padding:15px 24px;background:#16120F;border:1px solid #16120F;color:#F8F5F1;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;cursor:pointer;transition:background .4s cubic-bezier(.22,1,.36,1),border-color .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;color:#FFFFFF;transform:translateY(-2px)">Book a free consult</button>
+          <button type="button" data-burger="1" onClick="{{ openMenu }}" aria-label="Open menu" style="display:none;width:46px;height:46px;background:transparent;border:1px solid #CFC2B5;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+            <span style="display:block;width:18px;height:1px;background:#16120F"></span>
+            <span style="display:block;width:18px;height:1px;background:#16120F"></span>
+          </button>
+        </div>
+      </div>
+
+      <div data-dd-panel="1" style="display:none;position:absolute;left:0;top:100%;width:100%;background:#F8F5F1;border-bottom:1px solid #E6DCD1;box-shadow:0 24px 40px -30px rgba(22,18,15,0.35)">
+        <div style="max-width:1440px;margin:0 auto;padding:clamp(26px,3vw,44px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(24px,3vw,52px)">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <p style="margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6B6058">Anti-wrinkle injections</p>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Forehead lines</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Frown lines</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Crow's feet</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Masseters &amp; jawline</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">The male face</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <p style="margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6B6058">Dermal fillers</p>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Lip enhancement</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Cheeks</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Eye troughs</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Nasolabial folds</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Marionette lines</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <p style="margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6B6058">Also treated</p>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Hyperhidrosis</a>
+            <a href="#treatments" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Upper lip lines</a>
+            <a href="#faq" style="font-family:'Marcellus',Georgia,serif;font-size:16px">Is it right for me?</a>
+          </div>
+          <div style="background:#EFE8E0;border:1px solid #E0D5C9;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:14px;align-items:start">
+            <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(17px,1.4vw,21px);line-height:1.34">Start with a free 30-minute consultation.</p>
+            <p style="margin:0;font-size:13px;line-height:1.65;color:#4A403A">No treatment on the day unless you want it.</p>
+            <button type="button" onClick="{{ openBook }}" style="margin-top:auto;background:#16120F;border:1px solid #16120F;color:#F8F5F1;padding:13px 20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;transform:translateY(-2px)">Book now</button>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <section data-hero="1" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:stretch;border-bottom:1px solid #E6DCD1;min-height:100svh">
+    <div data-hero-copy="1" style="display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,2.4vw,32px);padding:clamp(48px,6vw,88px) clamp(20px,4vw,56px)">
+      <div data-hin="eyebrow" style="display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;color:#6B6058">
+        <span style="width:34px;height:1px;background:#9E7B6B;display:block"></span>
+        <span>Cosmetic injectables · Belmont, Geelong</span>
+      </div>
+      <h1 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,76px);line-height:1.04;letter-spacing:-0.015em;margin:0">
+        <span style="display:block;overflow:hidden"><span data-hline="1" style="display:block;white-space:nowrap">The results you want,</span></span>
+        <span style="display:block;overflow:hidden"><span data-hline="1" style="display:block;white-space:nowrap;color:#9E7B6B">with the safety</span></span>
+        <span style="display:block;overflow:hidden"><span data-hline="1" style="display:block;white-space:nowrap;color:#9E7B6B">you need.</span></span>
+      </h1>
+      <p data-hin="sub" style="max-width:44ch;font-size:clamp(16px,1.2vw,19px);line-height:1.68;color:#4A403A;margin:0">Anti-wrinkle and dermal filler treatments from a small Belmont clinic that would rather do less and get it right. Nurse-led, unhurried, and completely private.</p>
+      <div data-hin="cta" style="display:flex;flex-wrap:wrap;gap:13px;align-items:center">
+        <button type="button" onClick="{{ openBook }}" style="display:inline-flex;align-items:center;gap:12px;padding:19px 30px;background:#16120F;border:1px solid #16120F;color:#F8F5F1;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;cursor:pointer;transition:background .4s cubic-bezier(.22,1,.36,1),border-color .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;color:#FFFFFF;transform:translateY(-2px)">Book a free consultation</button>
+        <a href="tel:0342120320" style="display:inline-flex;align-items:center;gap:12px;padding:19px 30px;background:transparent;border:1px solid #CFC2B5;color:#16120F;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;transition:background .4s ease,color .4s ease,border-color .4s ease,transform .4s ease" style-hover="background:#16120F;border-color:#16120F;color:#F8F5F1;transform:translateY(-2px)">Call 03 4212 0320</a>
+      </div>
+      <div data-hin="cue" style="display:flex;align-items:center;gap:12px;margin-top:clamp(8px,2vw,24px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">
+        <span data-cue-line="1" style="width:44px;height:1px;background:#C4B6A8;display:block"></span>
+        <span>Scroll</span>
+      </div>
+    </div>
+    <div data-hin="img" style="position:relative;overflow:hidden;border-left:1px solid #E6DCD1;min-height:340px">
+      <div data-par="1" style="position:absolute;inset:-6% 0;background:#EFE8E0">
+        <img src="uploads/hero-client.png" alt="Client seated in natural light at Elegance Skin Clinic" style="width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block">
+      </div>
+      <div style="position:absolute;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);right:clamp(16px,2vw,28px);max-width:360px;background:rgba(248,245,241,0.94);border:1px solid #E0D5C9;padding:18px 20px;backdrop-filter:blur(6px)">
+        <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(15px,1.1vw,18px);line-height:1.4">Free 30-minute consultation, no obligation to book.</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="border-bottom:1px solid #E6DCD1;background:#F8F5F1">
+    <div style="max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 30px">
+      <div data-reveal="up" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B6058;font-weight:400">Nurse-led injecting</div>
+      <div data-reveal="up" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B6058;font-weight:400">Boutique, private rooms</div>
+      <div data-reveal="up" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B6058;font-weight:400">Australian-approved products</div>
+      <div data-reveal="up" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B6058;font-weight:400">Two-week review, always</div>
+    </div>
+  </div>
+
+  <section style="padding:clamp(80px,9vw,140px) clamp(20px,4vw,56px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,4.5vw,80px)">
+      <div>
+        <p data-reveal="up" style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6B6058;margin:0 0 22px;font-weight:400">Welcome</p>
+        <h2 data-reveal="up" style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,52px);line-height:1.12;letter-spacing:-0.01em;margin:0">A quieter kind of clinic in Geelong.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;max-width:58ch">
+        <p data-reveal="up" style="margin:0;font-size:clamp(16px,1.2vw,19px);line-height:1.72;color:#4A403A">Elegance Skin Clinic has spent years doing one thing properly: injectable anti-wrinkle and dermal filler treatments for people across the Greater Geelong region. No day-spa add-ons, no packages you did not ask about.</p>
+        <p data-reveal="up" style="margin:0;font-size:clamp(16px,1.2vw,19px);line-height:1.72;color:#4A403A">You will be seen by the same practitioner each visit, in a room with the door closed, and you will leave looking like you — rested, not altered. If a treatment is not right for you, we will tell you.</p>
+        <a data-reveal="up" href="#approach" style="align-self:start;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;border-bottom:1px solid #16120F;padding-bottom:5px" style-hover="border-color:#9E7B6B">How we work</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="treatments" data-hpin="1" style="background:#16120F;color:#F5F0EA">
+    <div data-hpin-inner="1" style="padding:clamp(76px,9vw,132px) 0;display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);overflow:hidden">
+      <div style="padding:0 clamp(20px,4vw,56px);max-width:1280px;margin:0 auto;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between">
+        <div>
+          <p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#9A8E84;margin:0 0 20px;font-weight:400">Treatments</p>
+          <h2 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,56px);line-height:1.1;letter-spacing:-0.01em;margin:0;max-width:22ch">Three things, done carefully.</h2>
+        </div>
+        <p style="margin:0;max-width:38ch;font-size:15px;line-height:1.7;color:#B5A99E">Every treatment starts with a consultation and a mirror. Tap any treatment to carry it into the booking form.</p>
+      </div>
+      <div data-htrack="1" style="display:flex;gap:clamp(18px,2.2vw,32px);padding:0 clamp(20px,4vw,56px);align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
+        <article data-tcard="1" style="flex:none;width:clamp(280px,31vw,420px);scroll-snap-align:start;border:1px solid #33291F;background:#1B1613;padding:clamp(24px,2.4vw,34px);display:flex;flex-direction:column;gap:20px;transition:border-color .45s ease,background .45s ease,transform .45s cubic-bezier(.22,1,.36,1)" style-hover="border-color:#9E7B6B;background:#201A16;transform:translateY(-6px)">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.2em;color:#9E7B6B">01</span>
+          <div style="aspect-ratio:16/11;overflow:hidden;border:1px solid #33291F;background:#241E19">
+            <img src="uploads/treat-antiwrinkle.png" alt="Close view of a relaxed forehead and brows after anti-wrinkle treatment" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block">
+          </div>
+          <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(22px,1.9vw,30px);line-height:1.18;margin:0">Anti-wrinkle injections</h3>
+          <p style="margin:0;font-size:15px;line-height:1.68;color:#B5A99E">Softening the lines that deepen with expression, while keeping your face moving the way it should.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px">
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Forehead</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Frown lines</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Crow's feet</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Jawline</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">The male face</li>
+          </ul>
+          <button type="button" data-jump="Anti-wrinkle injections" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:transparent;border:0;border-bottom:1px solid #6A5A4C;padding:0 0 6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F5F0EA;cursor:pointer;transition:border-color .35s ease,color .35s ease" style-hover="border-color:#9E7B6B;color:#9E7B6B">Book this</button>
+        </article>
+        <article data-tcard="1" style="flex:none;width:clamp(280px,31vw,420px);scroll-snap-align:start;border:1px solid #33291F;background:#1B1613;padding:clamp(24px,2.4vw,34px);display:flex;flex-direction:column;gap:20px;transition:border-color .45s ease,background .45s ease,transform .45s cubic-bezier(.22,1,.36,1)" style-hover="border-color:#9E7B6B;background:#201A16;transform:translateY(-6px)">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.2em;color:#9E7B6B">02</span>
+          <div style="aspect-ratio:16/11;overflow:hidden;border:1px solid #33291F;background:#241E19">
+            <img src="uploads/treat-filler.png" alt="Close view of naturally defined lips and jawline after dermal filler" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block">
+          </div>
+          <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(22px,1.9vw,30px);line-height:1.18;margin:0">Dermal fillers</h3>
+          <p style="margin:0;font-size:15px;line-height:1.68;color:#B5A99E">Restoring volume where it has quietly gone. Built up slowly, in small amounts, reviewed before we add more.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px">
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Lips</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Cheeks</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Eye troughs</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Nasolabial folds</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Marionette lines</li>
+          </ul>
+          <button type="button" data-jump="Dermal filler" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:transparent;border:0;border-bottom:1px solid #6A5A4C;padding:0 0 6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F5F0EA;cursor:pointer;transition:border-color .35s ease,color .35s ease" style-hover="border-color:#9E7B6B;color:#9E7B6B">Book this</button>
+        </article>
+        <article data-tcard="1" style="flex:none;width:clamp(280px,31vw,420px);scroll-snap-align:start;border:1px solid #33291F;background:#1B1613;padding:clamp(24px,2.4vw,34px);display:flex;flex-direction:column;gap:20px;transition:border-color .45s ease,background .45s ease,transform .45s cubic-bezier(.22,1,.36,1)" style-hover="border-color:#9E7B6B;background:#201A16;transform:translateY(-6px)">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.2em;color:#9E7B6B">03</span>
+          <div style="aspect-ratio:16/11;overflow:hidden;border:1px solid #33291F;background:#241E19">
+            <img src="uploads/treat-room.png" alt="Private treatment room at Elegance Skin Clinic, Belmont" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+          </div>
+          <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(22px,1.9vw,30px);line-height:1.18;margin:0">Hyperhidrosis</h3>
+          <p style="margin:0;font-size:15px;line-height:1.68;color:#B5A99E">Treatment for excessive sweating of the underarms, hands or feet. Practical, medical, and quietly life-changing.</p>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px">
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Underarms</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Palms</li>
+            <li style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #3A2F25;padding:7px 11px;color:#C3B7AC">Soles</li>
+          </ul>
+          <button type="button" data-jump="Hyperhidrosis" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:transparent;border:0;border-bottom:1px solid #6A5A4C;padding:0 0 6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F5F0EA;cursor:pointer;transition:border-color .35s ease,color .35s ease" style-hover="border-color:#9E7B6B;color:#9E7B6B">Book this</button>
+        </article>
+        <article data-tcard="1" style="flex:none;width:clamp(280px,31vw,420px);scroll-snap-align:start;border:1px solid #9E7B6B;background:#9E7B6B;color:#1A1410;padding:clamp(24px,2.4vw,34px);display:flex;flex-direction:column;gap:20px;transition:transform .45s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-6px)">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.2em;color:#3B2C22">04</span>
+          <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(24px,2.2vw,34px);line-height:1.14;margin:0">Not sure yet? Start with a consultation.</h3>
+          <p style="margin:0;font-size:15px;line-height:1.68;color:#3B2C22">Thirty minutes, free, and no treatment on the day unless you want it. We will look at your face together, talk about what is bothering you, and give you an honest answer about what will help — including when the answer is nothing.</p>
+          <button type="button" data-jump="Free consultation" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:#1A1410;border:1px solid #1A1410;color:#F5F0EA;padding:16px 24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease,transform .4s ease" style-hover="background:#000000;transform:translateY(-2px)">Book a free consult</button>
+        </article>
+      </div>
+      <div data-hhint="1" style="padding:0 clamp(20px,4vw,56px);max-width:1280px;margin:0 auto;width:100%;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9A8E84">
+        <span style="width:26px;height:1px;background:#9A8E84;display:block"></span>
+        <span>Keep scrolling</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" style="padding:clamp(80px,9vw,140px) clamp(20px,4vw,56px)">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,4.5vw,80px);align-items:start">
+        <div>
+          <p data-reveal="up" style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6B6058;margin:0 0 22px;font-weight:400">Approach</p>
+          <h2 data-reveal="up" style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,52px);line-height:1.12;letter-spacing:-0.01em;margin:0 0 28px">Conservative on purpose.</h2>
+          <p data-reveal="up" style="margin:0;max-width:40ch;font-size:16px;line-height:1.7;color:#4A403A">Most people who walk in have seen a result somewhere that they did not want. Our default is to under-treat, review you in two weeks, and add only if it is needed.</p>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div data-reveal="up" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2vw,32px);padding:26px 0;border-top:1px solid #E0D5C9">
+            <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.16em;color:#9E7B6B">i</span>
+            <div>
+              <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(19px,1.5vw,24px);margin:0 0 10px">One practitioner, every visit</h3>
+              <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Rhonda or Katrina sees you through consultation, treatment and review, so nobody is reading your face for the first time.</p>
+            </div>
+          </div>
+          <div data-reveal="up" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2vw,32px);padding:26px 0;border-top:1px solid #E0D5C9">
+            <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.16em;color:#9E7B6B">ii</span>
+            <div>
+              <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(19px,1.5vw,24px);margin:0 0 10px">Nothing on the first day unless you ask</h3>
+              <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Consultations are for questions, cost and risk. You can go home and think about it. Most people do.</p>
+            </div>
+          </div>
+          <div data-reveal="up" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2vw,32px);padding:26px 0;border-top:1px solid #E0D5C9;border-bottom:1px solid #E0D5C9">
+            <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.16em;color:#9E7B6B">iii</span>
+            <div>
+              <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(19px,1.5vw,24px);margin:0 0 10px">Discreet by design</h3>
+              <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">A private room off Thomson Street, off-street parking, and appointments spaced so you are not passing anyone in the hallway.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(56px,7vw,104px)">
+        <div data-reveal="up" style="display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;justify-content:space-between;margin-bottom:clamp(24px,3vw,40px)">
+          <div>
+            <p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6B6058;margin:0 0 16px;font-weight:400">Your injectors</p>
+            <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(24px,2.6vw,40px);line-height:1.14;margin:0">Two nurses. Both will talk you out of things.</h3>
+          </div>
+          <p style="margin:0;max-width:34ch;font-size:15px;line-height:1.7;color:#4A403A">Between them, more than two decades of clinical practice and a Geelong reputation built almost entirely on word of mouth.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,2.4vw,32px)">
+          <article data-reveal="up" data-person="1" style="border:1px solid #E0D5C9;background:#FFFDFB;overflow:hidden;transition:border-color .45s ease,transform .45s cubic-bezier(.22,1,.36,1)" style-hover="border-color:#16120F;transform:translateY(-4px)">
+            <div style="aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid #E0D5C9;background:#EFE8E0">
+              <img src="uploads/Rhonda Ridley.jpg" alt="Rhonda Ridley, cosmetic nurse injector at Elegance Skin Clinic" style="width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block">
+            </div>
+            <div style="padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:12px">
+              <h4 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(21px,1.8vw,27px);margin:0">Rhonda Ridley</h4>
+              <p style="margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Cosmetic nurse injector · Founder</p>
+              <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Known for a gentle hand and gradual, subtle work. Sees most first-time clients through their consultation and review.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px">
+                <a href="tel:0466722836" style="font-size:13px;letter-spacing:.06em;border-bottom:1px solid #D6C9BC;padding-bottom:3px" style-hover="border-color:#9E7B6B">0466 722 836</a>
+                <button type="button" data-jump="Free consultation" data-jump-person="Rhonda" onClick="{{ jumpToBook }}" style="background:transparent;border:0;border-bottom:1px solid #16120F;padding:0 0 5px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:border-color .3s ease,color .3s ease" style-hover="border-color:#9E7B6B;color:#9E7B6B">Book with Rhonda</button>
+              </div>
+            </div>
+          </article>
+          <article data-reveal="up" data-person="1" style="border:1px solid #E0D5C9;background:#FFFDFB;overflow:hidden;transition:border-color .45s ease,transform .45s cubic-bezier(.22,1,.36,1)" style-hover="border-color:#16120F;transform:translateY(-4px)">
+            <div style="aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid #E0D5C9;background:#EFE8E0">
+              <img src="uploads/Katrina Keating.jpg" alt="Katrina Keating, cosmetic nurse injector at Elegance Skin Clinic" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block">
+            </div>
+            <div style="padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:12px">
+              <h4 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(21px,1.8vw,27px);margin:0">Katrina Keating</h4>
+              <p style="margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Cosmetic nurse injector</p>
+              <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Detail-focused with lip and cheek work, and the one to ask about hyperhidrosis. Evening appointments most weeks.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px">
+                <a href="tel:0402603941" style="font-size:13px;letter-spacing:.06em;border-bottom:1px solid #D6C9BC;padding-bottom:3px" style-hover="border-color:#9E7B6B">0402 603 941</a>
+                <button type="button" data-jump="Free consultation" data-jump-person="Katrina" onClick="{{ jumpToBook }}" style="background:transparent;border:0;border-bottom:1px solid #16120F;padding:0 0 5px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:border-color .3s ease,color .3s ease" style-hover="border-color:#9E7B6B;color:#9E7B6B">Book with Katrina</button>
+              </div>
+            </div>
+          </article>
+          <article data-reveal="up" style="border:1px solid #E0D5C9;background:#EFE8E0;padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:16px;justify-content:center">
+            <img src="uploads/elegance-logo-lotus-black.png" alt="Elegance Skin Clinic" style="height:66px;width:auto;align-self:flex-start;object-fit:contain;display:block;opacity:0.92">
+            <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(18px,1.5vw,23px);line-height:1.34">One clinic, one standard, whichever of them you see.</p>
+            <p style="margin:0;font-size:14px;line-height:1.7;color:#4A403A">Same products, same conservative approach, same two-week review. Ask for whoever has the time that suits you.</p>
+            <button type="button" data-jump="Free consultation" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:#16120F;border:1px solid #16120F;color:#F8F5F1;padding:15px 22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;transform:translateY(-2px)">No preference — book me in</button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="words" style="background:#EFE8E0;border-top:1px solid #E0D5C9;border-bottom:1px solid #E0D5C9;padding:clamp(80px,9vw,140px) clamp(20px,4vw,56px)">
+    <div style="max-width:1280px;margin:0 auto">
+      <div data-reveal="up" style="display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between;margin-bottom:clamp(32px,4vw,56px)">
+        <div style="display:flex;align-items:center;gap:clamp(16px,2vw,26px)">
+          <img src="uploads/elegance-logo-lotus-black.png" alt="" style="height:clamp(44px,4vw,58px);width:auto;display:block;opacity:0.8">
+          <div>
+            <p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6B6058;margin:0 0 10px;font-weight:400">In their words</p>
+            <h2 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,46px);line-height:1.12;letter-spacing:-0.01em;margin:0">Word of mouth, written down.</h2>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button type="button" onClick="{{ prevQuote }}" aria-label="Previous testimonial" style="width:48px;height:48px;border:1px solid #CFC2B5;background:transparent;cursor:pointer;font-size:15px;line-height:1;transition:background .35s ease,color .35s ease,border-color .35s ease" style-hover="background:#16120F;color:#F8F5F1;border-color:#16120F">←</button>
+          <button type="button" onClick="{{ nextQuote }}" aria-label="Next testimonial" style="width:48px;height:48px;border:1px solid #CFC2B5;background:transparent;cursor:pointer;font-size:15px;line-height:1;transition:background .35s ease,color .35s ease,border-color .35s ease" style-hover="background:#16120F;color:#F8F5F1;border-color:#16120F">→</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,3vw,56px);align-items:stretch">
+        <div style="position:relative;min-height:clamp(300px,34vw,440px);border:1px solid #E0D5C9;overflow:hidden;background:#F8F5F1">
+          <div data-qimg="0" style="position:absolute;inset:0;background:#EFE8E0"><img src="uploads/client-tamara.png" alt="Tamara S., client of Elegance Skin Clinic" style="width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block"></div>
+          <div data-qimg="1" style="position:absolute;inset:0;opacity:0;background:#EFE8E0"><img src="uploads/client-tracey.png" alt="Tracey, client of Elegance Skin Clinic" style="width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block"></div>
+          <div data-qimg="2" style="position:absolute;inset:0;opacity:0;background:#EFE8E0"><img src="uploads/client-isabella.png" alt="Isabella, client of Elegance Skin Clinic" style="width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block"></div>
+          <div data-qimg="3" style="position:absolute;inset:0;opacity:0;background:#EFE8E0"><img src="uploads/client-mp.png" alt="M.P., client of Elegance Skin Clinic" style="width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:clamp(24px,3vw,40px)">
+          <div data-qwrap="1" style="position:relative;flex:1;min-height:clamp(220px,24vw,300px)">
+            <blockquote data-quote="0" style="margin:0;position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
+              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+              <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">After extensive treatments over a period of time elsewhere, the results that I have seen in only a couple of appointments with Rhonda have completely exceeded my expectations.</p>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">Tamara S. · Geelong</footer>
+            </blockquote>
+            <blockquote data-quote="1" style="margin:0;position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
+              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+              <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">Rhonda has worked her magic so gradually and subtly that she has my full trust. I feel like I have gained back some confidence in my appearance.</p>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">Tracey · Geelong</footer>
+            </blockquote>
+            <blockquote data-quote="2" style="margin:0;position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
+              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+              <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">Rhonda was friendly, professional and informative which immediately put me at ease. I am immensely happy with the result.</p>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">Isabella · Geelong</footer>
+            </blockquote>
+            <blockquote data-quote="3" style="margin:0;position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
+              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+              <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">I've been visiting skin clinics for many years and I am so glad that I have finally found you. Your gentle approach means there is minimal pain.</p>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">M.P. · Geelong</footer>
+            </blockquote>
+          </div>
+
+          <div style="display:flex;flex-direction:column;border-top:1px solid #DACEC1">
+            <button type="button" data-qpick="0" onClick="{{ pickQuote }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;background:transparent;border:0;border-bottom:1px solid #DACEC1;cursor:pointer;text-align:left;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#16120F;transition:color .3s ease,padding .3s ease" style-hover="color:#9E7B6B;padding-left:8px"><span>Tamara S.</span><span data-qmark="0" style="width:26px;height:1px;background:#16120F;display:block;transition:background .3s ease,width .3s ease"></span></button>
+            <button type="button" data-qpick="1" onClick="{{ pickQuote }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;background:transparent;border:0;border-bottom:1px solid #DACEC1;cursor:pointer;text-align:left;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4A403A;transition:color .3s ease,padding .3s ease" style-hover="color:#9E7B6B;padding-left:8px"><span>Tracey</span><span data-qmark="1" style="width:12px;height:1px;background:#C4B6A8;display:block;transition:background .3s ease,width .3s ease"></span></button>
+            <button type="button" data-qpick="2" onClick="{{ pickQuote }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;background:transparent;border:0;border-bottom:1px solid #DACEC1;cursor:pointer;text-align:left;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4A403A;transition:color .3s ease,padding .3s ease" style-hover="color:#9E7B6B;padding-left:8px"><span>Isabella</span><span data-qmark="2" style="width:12px;height:1px;background:#C4B6A8;display:block;transition:background .3s ease,width .3s ease"></span></button>
+            <button type="button" data-qpick="3" onClick="{{ pickQuote }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;background:transparent;border:0;border-bottom:1px solid #DACEC1;cursor:pointer;text-align:left;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4A403A;transition:color .3s ease,padding .3s ease" style-hover="color:#9E7B6B;padding-left:8px"><span>M.P.</span><span data-qmark="3" style="width:12px;height:1px;background:#C4B6A8;display:block;transition:background .3s ease,width .3s ease"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding:clamp(80px,9vw,140px) clamp(20px,4vw,56px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,4.5vw,80px);align-items:center">
+      <div>
+        <p data-reveal="up" style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6B6058;margin:0 0 22px;font-weight:400">Booking</p>
+        <h2 data-reveal="up" style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,52px);line-height:1.12;letter-spacing:-0.01em;margin:0 0 24px">Four short steps, then we ring you.</h2>
+        <p data-reveal="up" style="margin:0 0 32px;max-width:44ch;font-size:16px;line-height:1.72;color:#4A403A">Tell us what you are thinking about, when suits you, and how to reach you. We confirm by phone within one business day. Nothing is charged online and the consultation is free.</p>
+        <div data-reveal="up" style="display:flex;flex-wrap:wrap;gap:13px;align-items:center">
+          <button type="button" onClick="{{ openBook }}" style="display:inline-flex;align-items:center;gap:12px;padding:19px 30px;background:#16120F;border:1px solid #16120F;color:#F8F5F1;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s cubic-bezier(.22,1,.36,1),border-color .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;transform:translateY(-2px)">Start my booking</button>
+          <a href="tel:0342120320" style="font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,1.8vw,26px);border-bottom:1px solid #C4B6A8;padding-bottom:5px" style-hover="border-color:#9E7B6B">or call 03 4212 0320</a>
+        </div>
+      </div>
+      <div data-reveal="up" style="display:flex;flex-direction:column;border-top:1px solid #E0D5C9">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px 0;border-bottom:1px solid #E0D5C9">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;color:#9E7B6B">01</span>
+          <div><h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:19px;margin:0 0 8px">Choose a treatment or a consult</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Unsure counts. Most people start with the free consultation.</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px 0;border-bottom:1px solid #E0D5C9">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;color:#9E7B6B">02</span>
+          <div><h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:19px;margin:0 0 8px">Pick a nurse and a rough time</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Rhonda, Katrina, or whoever is free soonest.</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px 0;border-bottom:1px solid #E0D5C9">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;color:#9E7B6B">03</span>
+          <div><h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:19px;margin:0 0 8px">Leave your details</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">A mobile or an email is enough. Notes are optional.</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px 0;border-bottom:1px solid #E0D5C9">
+          <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;color:#9E7B6B">04</span>
+          <div><h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:19px;margin:0 0 8px">We confirm by phone</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Within one business day, with time to ask anything first.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="padding:clamp(80px,9vw,140px) clamp(20px,4vw,56px);border-top:1px solid #E6DCD1">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,4.5vw,80px);margin-bottom:clamp(38px,4.4vw,64px)">
+        <div>
+          <p data-reveal="up" style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6B6058;margin:0 0 22px;font-weight:400">Visit</p>
+          <h2 data-reveal="up" style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,52px);line-height:1.12;letter-spacing:-0.01em;margin:0">51 Thomson Street,<br>Belmont.</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px 30px;align-content:start">
+          <div data-reveal="up">
+            <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin:0 0 10px">Address</p>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">51 Thomson Street<br>Belmont VIC 3216<br>Geelong, Australia</p>
+          </div>
+          <div data-reveal="up">
+            <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin:0 0 10px">Hours</p>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Monday to Saturday<br>By appointment only</p>
+          </div>
+          <div data-reveal="up">
+            <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin:0 0 10px">Contact</p>
+            <p style="margin:0;font-size:15px;line-height:1.8;color:#4A403A"><a href="tel:0342120320" style="border-bottom:1px solid #DED4C9">03 4212 0320</a><br><a href="mailto:rhonda@eleganceskinclinic.com.au" style="border-bottom:1px solid #DED4C9">rhonda@eleganceskinclinic.com.au</a></p>
+          </div>
+        </div>
+      </div>
+      <a data-reveal="up" data-map="1" href="https://www.google.com/maps/place/Elegance+Skin+Clinic/@-38.1739627,144.3360634,15.5z/data=!4m6!3m5!1s0x6ad413819e7eaded:0x3d25268210d149ba!8m2!3d-38.1733747!4d144.3423497!16s%2Fg%2F11cltlfk2r?entry=ttu" target="_blank" rel="noopener noreferrer" style="display:block;position:relative;overflow:hidden;border:1px solid #E0D5C9;background:#EFE8E0;aspect-ratio:21/7;min-height:260px">
+        <img data-map-img="1" src="uploads/pasted-1786904961365-0.png" alt="Map showing Elegance Skin Clinic on Thomson Street, Belmont, Geelong" style="width:100%;height:100%;object-fit:cover;display:block">
+        <span data-map-pill="1" style="position:absolute;left:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);display:inline-flex;align-items:center;gap:10px;background:#F8F5F1;border:1px solid #16120F;color:#16120F;padding:14px 20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase">Open in Google Maps <span style="font-size:13px">↗</span></span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="background:#16120F;color:#B5A99E;padding:clamp(60px,7vw,100px) clamp(20px,4vw,56px) 40px">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(32px,4vw,64px);padding-bottom:clamp(40px,5vw,72px);border-bottom:1px solid #2C241E">
+        <div style="display:flex;flex-direction:column;gap:22px;align-items:start">
+          <img src="uploads/elegance-logo-lotus-black.png" alt="Elegance Skin Clinic" style="height:64px;width:auto;display:block;filter:invert(1) brightness(1.9)">
+          <p style="margin:0;font-size:14px;line-height:1.75;max-width:32ch">Injectable anti-wrinkle and dermal filler treatments for the Greater Geelong region.</p>
+        </div>
+        <nav style="display:flex;flex-direction:column;gap:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase">
+          <a href="#treatments" style="color:#B5A99E" style-hover="color:#F5F0EA">Treatments</a>
+          <a href="#approach" style="color:#B5A99E" style-hover="color:#F5F0EA">Approach</a>
+          <a href="#words" style="color:#B5A99E" style-hover="color:#F5F0EA">Clients</a>
+          <a href="#faq" style="color:#B5A99E" style-hover="color:#F5F0EA">Booking</a>
+          <a href="#visit" style="color:#B5A99E" style-hover="color:#F5F0EA">Visit</a>
+        </nav>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9A8E84;margin:0">Get in touch</p>
+          <a href="tel:0342120320" style="color:#F5F0EA;font-family:'Marcellus',Georgia,serif;font-size:22px" style-hover="color:#9E7B6B">03 4212 0320</a>
+          <a href="mailto:rhonda@eleganceskinclinic.com.au" style="color:#B5A99E;font-size:14px" style-hover="color:#F5F0EA">rhonda@eleganceskinclinic.com.au</a>
+          <div style="display:flex;gap:18px;margin-top:6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase">
+            <a href="https://www.instagram.com/eleganceskinclinic/" style="color:#B5A99E;border-bottom:1px solid #3A2F25;padding-bottom:3px" style-hover="color:#F5F0EA">Instagram</a>
+            <a href="https://www.facebook.com/Elegance-Skin-Clinic-944844252237898/" style="color:#B5A99E;border-bottom:1px solid #3A2F25;padding-bottom:3px" style-hover="color:#F5F0EA">Facebook</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding-top:26px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9A8E84">
+        <span>© 2026 Elegance Skin Clinic</span>
+        <span>Belmont · Geelong · Victoria</span>
+      </div>
+    </div>
+  </footer>
+
+  <div data-menu="1" style="display:none;position:fixed;inset:0;z-index:90;background:#16120F;color:#F5F0EA;padding:clamp(20px,4vw,40px);flex-direction:column;gap:clamp(24px,4vw,44px);overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <img src="uploads/elegance-logo-lotus-black.png" alt="Elegance Skin Clinic" style="height:52px;width:auto;display:block;filter:invert(1) brightness(1.9)">
+      <button type="button" onClick="{{ closeMenu }}" aria-label="Close menu" style="width:48px;height:48px;background:transparent;border:1px solid #3A2F25;color:#F5F0EA;font-size:18px;cursor:pointer;transition:background .3s ease" style-hover="background:#241E19">✕</button>
+    </div>
+    <nav data-menu-links="1" style="display:flex;flex-direction:column;gap:clamp(12px,2vw,20px);font-family:'Marcellus',Georgia,serif;font-size:clamp(28px,7vw,44px);line-height:1.1">
+      <a href="#treatments" onClick="{{ closeMenu }}" style="color:#F5F0EA" style-hover="color:#9E7B6B">Treatments</a>
+      <a href="#approach" onClick="{{ closeMenu }}" style="color:#F5F0EA" style-hover="color:#9E7B6B">Approach</a>
+      <a href="#words" onClick="{{ closeMenu }}" style="color:#F5F0EA" style-hover="color:#9E7B6B">Clients</a>
+      <a href="#faq" onClick="{{ closeMenu }}" style="color:#F5F0EA" style-hover="color:#9E7B6B">Booking</a>
+      <a href="#visit" onClick="{{ closeMenu }}" style="color:#F5F0EA" style-hover="color:#9E7B6B">Visit</a>
+    </nav>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;border-top:1px solid #2C241E;padding-top:24px">
+      <button type="button" onClick="{{ openBook }}" style="background:#F5F0EA;border:1px solid #F5F0EA;color:#16120F;padding:18px 26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer">Book a free consult</button>
+      <a href="tel:0342120320" style="color:#B5A99E;font-size:13px;letter-spacing:.16em;text-transform:uppercase">03 4212 0320</a>
+      <p style="margin:0;font-size:12px;line-height:1.7;color:#9A8E84">51 Thomson Street, Belmont VIC 3216 · Mon–Sat by appointment</p>
+    </div>
+  </div>
+
+  <div data-modal="1" style="display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)">
+    <div data-modal-bg="1" onClick="{{ closeBook }}" style="position:absolute;inset:0;background:rgba(22,18,15,0.55);backdrop-filter:blur(6px);opacity:0"></div>
+    <div data-modal-panel="1" role="dialog" aria-modal="true" aria-label="Book a consultation" style="position:relative;width:min(680px,100%);max-height:92svh;overflow-y:auto;background:#FFFDFB;border:1px solid #E0D5C9;box-shadow:0 40px 80px -40px rgba(22,18,15,0.5);opacity:0">
+      <div style="position:sticky;top:0;z-index:2;background:#FFFDFB;border-bottom:1px solid #EAE1D8;padding:clamp(20px,2.4vw,30px) clamp(20px,2.6vw,36px);display:flex;align-items:start;justify-content:space-between;gap:20px">
+        <div>
+          <p style="margin:0 0 8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6B6058">Elegance Skin Clinic</p>
+          <h2 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.16;margin:0">Book your free consultation</h2>
+        </div>
+        <button type="button" onClick="{{ closeBook }}" aria-label="Close booking" style="flex:none;width:44px;height:44px;background:transparent;border:1px solid #DED4C9;cursor:pointer;font-size:16px;transition:background .3s ease,color .3s ease,border-color .3s ease" style-hover="background:#16120F;color:#F8F5F1;border-color:#16120F">✕</button>
+      </div>
+
+      <div style="padding:clamp(20px,2.6vw,36px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px">
+          <span data-steplabel="1" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Step {{ stepNo }} of 4 · {{ stepName }}</span>
+        </div>
+        <div style="height:2px;background:#EAE1D8;margin-bottom:clamp(24px,2.8vw,34px);position:relative">
+          <span data-progress="1" style="position:absolute;left:0;top:0;bottom:0;width:25%;background:#16120F;transition:width .55s cubic-bezier(.22,1,.36,1)"></span>
+        </div>
+
+        <div data-stepwrap="1" style="position:relative">
+          <div data-step="1" style="display:flex;flex-direction:column;gap:18px">
+            <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(20px,1.8vw,26px);margin:0">What would you like to book?</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+              <button type="button" data-opt="treatment" data-value="Free consultation" onClick="{{ pick }}" style="text-align:left;display:flex;flex-direction:column;gap:5px;padding:16px 18px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;transition:border-color .3s ease,background .3s ease,transform .3s ease" style-hover="border-color:#16120F;transform:translateY(-2px)">
+                <span style="font-size:15px">Free consultation</span>
+                <span style="font-size:12px;color:#6B6058;letter-spacing:.03em">30 minutes, no treatment</span>
+              </button>
+              <button type="button" data-opt="treatment" data-value="Anti-wrinkle injections" onClick="{{ pick }}" style="text-align:left;display:flex;flex-direction:column;gap:5px;padding:16px 18px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;transition:border-color .3s ease,background .3s ease,transform .3s ease" style-hover="border-color:#16120F;transform:translateY(-2px)">
+                <span style="font-size:15px">Anti-wrinkle injections</span>
+                <span style="font-size:12px;color:#6B6058;letter-spacing:.03em">Forehead, frown, crow's feet</span>
+              </button>
+              <button type="button" data-opt="treatment" data-value="Dermal filler" onClick="{{ pick }}" style="text-align:left;display:flex;flex-direction:column;gap:5px;padding:16px 18px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;transition:border-color .3s ease,background .3s ease,transform .3s ease" style-hover="border-color:#16120F;transform:translateY(-2px)">
+                <span style="font-size:15px">Dermal filler</span>
+                <span style="font-size:12px;color:#6B6058;letter-spacing:.03em">Lips, cheeks, folds</span>
+              </button>
+              <button type="button" data-opt="treatment" data-value="Hyperhidrosis" onClick="{{ pick }}" style="text-align:left;display:flex;flex-direction:column;gap:5px;padding:16px 18px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;transition:border-color .3s ease,background .3s ease,transform .3s ease" style-hover="border-color:#16120F;transform:translateY(-2px)">
+                <span style="font-size:15px">Hyperhidrosis</span>
+                <span style="font-size:12px;color:#6B6058;letter-spacing:.03em">Excessive sweating</span>
+              </button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Have you had injectables before?</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" data-opt="history" data-value="First time" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">First time</button>
+                <button type="button" data-opt="history" data-value="Had it before" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">Had it before</button>
+              </div>
+            </div>
+          </div>
+
+          <div data-step="2" style="display:none;flex-direction:column;gap:18px">
+            <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(20px,1.8vw,26px);margin:0">When suits you?</h3>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Practitioner</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" data-opt="practitioner" data-value="Rhonda" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">Rhonda</button>
+                <button type="button" data-opt="practitioner" data-value="Katrina" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">Katrina</button>
+                <button type="button" data-opt="practitioner" data-value="No preference" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">No preference</button>
+              </div>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:9px">
+              <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Preferred date</span>
+              <input data-field="date" type="date" onChange="{{ setField }}" style="width:100%;padding:15px 16px;background:#FFFFFF;border:1px solid #DED4C9;font-size:16px;font-weight:300;outline:none;transition:border-color .3s ease,box-shadow .3s ease" style-focus="border-color:#16120F;box-shadow:0 0 0 3px rgba(158,123,107,0.15)">
+            </label>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Time of day</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" data-opt="time" data-value="Morning" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">Morning</button>
+                <button type="button" data-opt="time" data-value="Afternoon" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">Afternoon</button>
+                <button type="button" data-opt="time" data-value="After 5pm" onClick="{{ pick }}" style="padding:13px 20px;background:#FFFFFF;border:1px solid #DED4C9;cursor:pointer;font-size:14px;transition:border-color .3s ease,background .3s ease" style-hover="border-color:#16120F">After 5pm</button>
+              </div>
+            </div>
+          </div>
+
+          <div data-step="3" style="display:none;flex-direction:column;gap:18px">
+            <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(20px,1.8vw,26px);margin:0">Your details</h3>
+            <label style="display:flex;flex-direction:column;gap:9px">
+              <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Full name</span>
+              <input data-field="name" type="text" placeholder="Jane Whitmore" onChange="{{ setField }}" style="width:100%;padding:15px 16px;background:#FFFFFF;border:1px solid #DED4C9;font-size:16px;font-weight:300;outline:none;transition:border-color .3s ease,box-shadow .3s ease" style-focus="border-color:#16120F;box-shadow:0 0 0 3px rgba(158,123,107,0.15)">
+            </label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
+              <label style="display:flex;flex-direction:column;gap:9px">
+                <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Mobile</span>
+                <input data-field="phone" type="tel" placeholder="0400 000 000" onChange="{{ setField }}" style="width:100%;padding:15px 16px;background:#FFFFFF;border:1px solid #DED4C9;font-size:16px;font-weight:300;outline:none;transition:border-color .3s ease,box-shadow .3s ease" style-focus="border-color:#16120F;box-shadow:0 0 0 3px rgba(158,123,107,0.15)">
+              </label>
+              <label style="display:flex;flex-direction:column;gap:9px">
+                <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Email</span>
+                <input data-field="email" type="email" placeholder="jane@email.com.au" onChange="{{ setField }}" style="width:100%;padding:15px 16px;background:#FFFFFF;border:1px solid #DED4C9;font-size:16px;font-weight:300;outline:none;transition:border-color .3s ease,box-shadow .3s ease" style-focus="border-color:#16120F;box-shadow:0 0 0 3px rgba(158,123,107,0.15)">
+              </label>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:9px">
+              <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Anything we should know? (optional)</span>
+              <textarea data-field="notes" rows="3" placeholder="What is bothering you, or questions you would like answered." onChange="{{ setField }}" style="width:100%;padding:15px 16px;background:#FFFFFF;border:1px solid #DED4C9;font-size:16px;font-weight:300;outline:none;resize:vertical;transition:border-color .3s ease,box-shadow .3s ease" style-focus="border-color:#16120F;box-shadow:0 0 0 3px rgba(158,123,107,0.15)"></textarea>
+            </label>
+          </div>
+
+          <div data-step="4" style="display:none;flex-direction:column;gap:18px">
+            <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(20px,1.8vw,26px);margin:0">Check and confirm</h3>
+            <dl style="margin:0;display:flex;flex-direction:column;border-top:1px solid #EAE1D8">
+              <div style="display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #EAE1D8">
+                <dt style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Treatment</dt>
+                <dd style="margin:0;font-size:15px;text-align:right">{{ sTreatment }}</dd>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #EAE1D8">
+                <dt style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">With</dt>
+                <dd style="margin:0;font-size:15px;text-align:right">{{ sPractitioner }}</dd>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #EAE1D8">
+                <dt style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Preferred</dt>
+                <dd style="margin:0;font-size:15px;text-align:right">{{ sWhen }}</dd>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #EAE1D8">
+                <dt style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Contact</dt>
+                <dd style="margin:0;font-size:15px;text-align:right">{{ sContact }}</dd>
+              </div>
+            </dl>
+            <p style="margin:0;font-size:13px;line-height:1.7;color:#6B6058">This is a request, not a locked-in appointment. We will call you to confirm and answer anything you would like to ask first.</p>
+          </div>
+
+          <div data-step="5" style="display:none;flex-direction:column;gap:16px;align-items:start">
+            <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.2em;color:#9E7B6B">Received</span>
+            <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(23px,2.2vw,32px);line-height:1.16;margin:0">Thank you — we will be in touch within one business day.</h3>
+            <p style="margin:0;font-size:15px;line-height:1.72;color:#4A403A">If you would rather sort it now, call <a href="tel:0342120320" style="border-bottom:1px solid #C4B6A8;padding-bottom:2px">03 4212 0320</a> and we will find you a time on the spot.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
+              <button type="button" onClick="{{ closeBook }}" style="background:#16120F;border:1px solid #16120F;color:#F8F5F1;padding:15px 24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B">Close</button>
+              <button type="button" onClick="{{ restart }}" style="background:transparent;border:0;border-bottom:1px solid #16120F;padding:0 0 5px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer" style-hover="border-color:#9E7B6B;color:#9E7B6B">Make another booking</button>
+            </div>
+          </div>
+        </div>
+
+        <p data-err="1" style="margin:16px 0 0;font-size:13px;color:#9E4B3B;min-height:18px"></p>
+
+        <div data-nav-row="1" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid #EAE1D8">
+          <button type="button" data-back="1" onClick="{{ back }}" style="padding:16px 24px;background:transparent;border:1px solid #CFC2B5;color:#16120F;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;opacity:0.35;pointer-events:none;transition:opacity .3s ease,background .35s ease,color .35s ease,border-color .35s ease" style-hover="background:#16120F;border-color:#16120F;color:#F8F5F1">Back</button>
+          <button type="button" data-next="1" onClick="{{ next }}" style="padding:16px 28px;background:#16120F;border:1px solid #16120F;color:#F8F5F1;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s cubic-bezier(.22,1,.36,1),border-color .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;transform:translateY(-2px)">{{ nextLabel }}</button>
+          <span style="margin-left:auto;font-size:12px;color:#6B6058">Or call <a href="tel:0342120320" style="border-bottom:1px solid #DED4C9">03 4212 0320</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#9E7B6B&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#9E7B6B&quot;,&quot;#7D8471&quot;,&quot;#8C6F7A&quot;,&quot;#16120F&quot;],&quot;section&quot;:&quot;Brand&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Full&quot;,&quot;options&quot;:[&quot;Full&quot;,&quot;Reduced&quot;],&quot;tsType&quot;:&quot;'Full' | 'Reduced'&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.rootRef = React.createRef();
+    this.state = { step: 1, quote: 0, sel: {} };
+  }
+
+  get accent() { return this.props.accentColor || '#9E7B6B'; }
+  get reduced() {
+    if (this.props.motion === 'Reduced') return true;
+    return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  componentDidMount() {
+    this.waitFor(() => window.gsap && window.ScrollTrigger, () => this.init());
+  }
+
+  componentWillUnmount() {
+    if (this.mm) { try { this.mm.revert(); } catch (e) {} }
+    if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.kill());
+    if (this.lenis) { try { this.lenis.destroy(); } catch (e) {} }
+    clearInterval(this.qTimer);
+    document.removeEventListener('keydown', this.onKey);
+  }
+
+  waitFor(test, done, tries) {
+    tries = tries || 0;
+    if (test()) return done();
+    if (tries > 60) return;
+    setTimeout(() => this.waitFor(test, done, tries + 1), 100);
+  }
+
+  init() {
+    const root = this.rootRef.current;
+    if (!root) return;
+    gsap.registerPlugin(ScrollTrigger);
+    root.style.setProperty('--accent', this.accent);
+    this.paintAccent(root);
+    this.responsive(root);
+    this.smoothScroll();
+    this.heroHeight(root);
+    this.dropdown(root);
+    this.reveals(root);
+    this.hero(root);
+    this.nav(root);
+    this.pinTreatments(root);
+    this.quotes(root);
+    this.mapHover(root);
+    this.anchors(root);
+    this.onKey = e => {
+      if (e.key !== 'Escape') return;
+      this.closeBook();
+      this.closeMenu();
+    };
+    document.addEventListener('keydown', this.onKey);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.fitHeadline(root); this.heroHeight(root); });
+    setTimeout(() => ScrollTrigger.refresh(), 450);
+  }
+
+  paintAccent(root) {
+    const a = this.accent;
+    if (a === '#9E7B6B') return;
+    const h1b = root.querySelector('h1 span:last-child span');
+    if (h1b) h1b.style.color = a;
+    const cta = root.querySelector('[data-tcard]:last-child');
+    if (cta) { cta.style.background = a; cta.style.borderColor = a; }
+    root.querySelectorAll('span,div').forEach(el => {
+      if (el.style.backgroundColor === 'rgb(158, 123, 107)') el.style.background = a;
+      if (el.style.color === 'rgb(158, 123, 107)') el.style.color = a;
+    });
+  }
+
+  responsive(root) {
+    const q = s => root.querySelector(s);
+    const qa = s => Array.from(root.querySelectorAll(s));
+    const apply = () => {
+      const w = window.innerWidth;
+      const mobile = w < 640;
+      const stack = w < 1024;
+      const mid = w >= 1024 && w < 1200;
+      if (stack) this.closeDesktopOnly = true;
+
+      qa('[data-desk]').forEach(el => { el.style.display = stack ? 'none' : 'flex'; });
+      qa('[data-desk-wide]').forEach(el => { el.style.display = stack || mid ? 'none' : 'flex'; });
+      qa('[data-topitem]').forEach(el => { el.style.display = w < 1100 ? 'none' : 'inline'; });
+      const topInner = q('[data-topbar] > div');
+      if (topInner) {
+        topInner.style.flexWrap = 'nowrap';
+        topInner.style.justifyContent = w < 1100 ? 'center' : 'space-between';
+      }
+
+      const burger = q('[data-burger]');
+      if (burger) burger.style.display = stack ? 'flex' : 'none';
+      const row = q('[data-navrow]');
+      if (row) {
+        row.style.gridTemplateColumns = stack ? 'auto 1fr' : '1fr auto 1fr';
+        row.style.gap = mobile ? '10px' : '20px';
+      }
+      const logoLink = q('[data-logolink]');
+      if (logoLink) {
+        logoLink.style.gridColumn = stack ? '1' : '2';
+        logoLink.style.justifyContent = stack ? 'flex-start' : 'center';
+      }
+      const logo = q('[data-logo]');
+      if (logo && !this.navCompact) logo.style.height = mobile ? '40px' : (w < 1200 ? '50px' : '58px');
+      const bookBtn = q('[data-book-open]');
+      if (bookBtn) {
+        if (!bookBtn.dataset.label) bookBtn.dataset.label = bookBtn.textContent;
+        bookBtn.textContent = w < 560 ? 'Book' : (w < 1200 ? 'Book a consult' : bookBtn.dataset.label);
+        bookBtn.style.whiteSpace = 'nowrap';
+        bookBtn.style.padding = w < 560 ? '14px 16px' : (w < 1200 ? '15px 18px' : '15px 24px');
+        bookBtn.style.fontSize = w < 560 ? '10px' : '11px';
+        bookBtn.style.minHeight = '46px';
+        bookBtn.style.letterSpacing = w < 560 ? '.14em' : '.18em';
+      }
+      if (stack) this.hideDropdown(root);
+
+      this.fitHeadline(root);
+
+      const heroImg = q('[data-hin="img"]');
+      if (heroImg) {
+        heroImg.style.borderLeft = stack ? '0' : '1px solid #E6DCD1';
+        heroImg.style.borderTop = stack ? '1px solid #E6DCD1' : '0';
+        heroImg.style.minHeight = stack ? (mobile ? '46svh' : '52svh') : '340px';
+      }
+      qa('[data-jump]').forEach(el => {
+        el.style.display = 'inline-flex';
+        el.style.alignItems = 'center';
+        el.style.minHeight = stack ? '48px' : '44px';
+        el.style.padding = stack ? '12px 0' : '10px 0 8px';
+      });
+      const dropdown = q('[data-dd-host]');
+      if (dropdown) dropdown.style.display = stack ? 'none' : 'block';
+      const cue = q('[data-hin="cue"]');
+      if (cue) cue.style.display = stack ? 'none' : 'flex';
+      qa('[data-hin="cta"] > *').forEach(el => {
+        el.style.flex = mobile ? '1 1 100%' : '';
+        el.style.justifyContent = mobile ? 'center' : '';
+        el.style.padding = mobile ? '17px 22px' : '19px 30px';
+      });
+
+      const qwrap = q('[data-qwrap]');
+      if (qwrap) qwrap.style.minHeight = mobile ? '360px' : (stack ? '300px' : '');
+      const qImgBox = q('[data-qimg]') && q('[data-qimg]').parentElement;
+      if (qImgBox) qImgBox.style.minHeight = mobile ? '320px' : '';
+
+      const map = q('[data-map]');
+      if (map) map.style.aspectRatio = mobile ? '4/3' : (stack ? '16/9' : '21/7');
+
+      const track = q('[data-htrack]');
+      if (track && stack) {
+        track.style.overflowX = 'auto';
+        track.style.transform = 'none';
+        track.style.webkitOverflowScrolling = 'touch';
+        track.style.paddingBottom = '4px';
+      }
+
+      this.heroHeight(root);
+      requestAnimationFrame(() => { this.heroHeight(root); this.fitHeadline(root); });
+    };
+    apply();
+    let t;
+    const onResize = () => {
+      clearTimeout(t);
+      t = setTimeout(() => { apply(); if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 140);
+      apply();
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+  }
+
+  fitHeadline(root) {
+    const h1 = root.querySelector('h1');
+    if (!h1) return;
+    const lines = Array.from(h1.querySelectorAll('[data-hline]'));
+    if (!lines.length) return;
+    const avail = h1.clientWidth;
+    if (!avail) return;
+    h1.style.fontSize = '100px';
+    const widest = lines.reduce((m, el) => Math.max(m, el.scrollWidth), 0);
+    const size = widest ? Math.min(96, Math.max(24, Math.floor(100 * (avail * 0.985) / widest))) : 48;
+    h1.style.fontSize = size + 'px';
+  }
+
+  heroHeight(root) {
+    const hero = root.querySelector('[data-hero]');
+    const head = root.querySelector('[data-headwrap]');
+    const copy = root.querySelector('[data-hero-copy]');
+    if (!hero || !head) return;
+    const stack = window.innerWidth < 1024;
+    hero.style.gridTemplateColumns = stack ? '1fr' : 'repeat(auto-fit,minmax(340px,1fr))';
+    hero.style.minHeight = stack ? '0' : window.innerHeight + 'px';
+    if (copy) {
+      copy.style.paddingTop = (head.offsetHeight + (stack ? 32 : 28)) + 'px';
+      copy.style.paddingBottom = stack ? '48px' : '';
+    }
+  }
+
+  dropdown(root) {
+    const host = root.querySelector('[data-dd-host]');
+    const panel = root.querySelector('[data-dd-panel]');
+    const btn = root.querySelector('[data-dd-btn]');
+    const caret = root.querySelector('[data-dd-caret]');
+    if (!host || !panel) return;
+    const show = () => {
+      clearTimeout(this.ddT);
+      if (window.innerWidth < 900) return;
+      panel.style.display = 'block';
+      if (caret) gsap.to(caret, { rotate: 225, y: 1, duration: 0.3, ease: 'power2.out' });
+      gsap.fromTo(panel, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' });
+      gsap.fromTo(panel.querySelectorAll('a, p, div > button'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.02, ease: 'power2.out' });
+    };
+    const hide = () => { this.ddT = setTimeout(() => this.hideDropdown(root), 140); };
+    btn.addEventListener('mouseenter', show);
+    btn.addEventListener('focus', show);
+    btn.addEventListener('click', () => { panel.style.display === 'block' ? this.hideDropdown(root) : show(); });
+    host.addEventListener('mouseleave', hide);
+    panel.addEventListener('mouseenter', () => clearTimeout(this.ddT));
+    panel.addEventListener('mouseleave', hide);
+  }
+
+  hideDropdown(root) {
+    const panel = root.querySelector('[data-dd-panel]');
+    const caret = root.querySelector('[data-dd-caret]');
+    if (!panel || panel.style.display === 'none') return;
+    if (caret) gsap.to(caret, { rotate: 45, y: -2, duration: 0.3, ease: 'power2.out' });
+    gsap.to(panel, { opacity: 0, y: -8, duration: 0.22, ease: 'power2.in', onComplete: () => { panel.style.display = 'none'; } });
+  }
+
+  reveals(root) {
+    if (this.reduced) return;
+    const vh = window.innerHeight;
+    const groups = new Map();
+    root.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.getBoundingClientRect().top < vh * 0.92) return;
+      const key = el.parentElement;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(el);
+    });
+    groups.forEach(els => {
+      gsap.set(els, { opacity: 0, y: 26 });
+      gsap.to(els, {
+        opacity: 1, y: 0, duration: 1.05, ease: 'power3.out', stagger: 0.09,
+        scrollTrigger: { trigger: els[0], start: 'top 88%' }
+      });
+    });
+  }
+
+  hero(root) {
+    if (this.reduced) return;
+    const tl = gsap.timeline({ delay: 0.08 });
+    tl.from(root.querySelectorAll('[data-hline]'), { yPercent: 112, duration: 1.15, ease: 'power4.out', stagger: 0.09 }, 0);
+    tl.from(root.querySelector('[data-hin="eyebrow"]'), { opacity: 0, y: 14, duration: 0.8, ease: 'power2.out' }, 0.1);
+    tl.from(root.querySelectorAll('[data-hin="sub"], [data-hin="cta"], [data-hin="cue"]'), { opacity: 0, y: 20, duration: 0.9, ease: 'power3.out', stagger: 0.09 }, 0.5);
+    tl.from(root.querySelector('[data-hin="img"]'), { opacity: 0, duration: 1.2, ease: 'power2.out' }, 0.2);
+    tl.from(root.querySelector('[data-hin="img"] [data-par]'), { scale: 1.06, duration: 1.6, ease: 'power3.out' }, 0.2);
+    const cue = root.querySelector('[data-cue-line]');
+    if (cue) gsap.to(cue, { scaleX: 0.45, transformOrigin: 'left center', duration: 1.1, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    root.querySelectorAll('[data-par]').forEach(el => {
+      gsap.to(el, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  }
+
+  nav(root) {
+    const topbar = root.querySelector('[data-topbar]');
+    const header = root.querySelector('[data-nav]');
+    const row = root.querySelector('[data-navrow]');
+    const logo = root.querySelector('[data-logo]');
+    if (!header) return;
+    ScrollTrigger.create({
+      start: 'top -120',
+      onToggle: self => {
+        const on = self.isActive;
+        this.navCompact = on;
+        const narrow = window.innerWidth < 640;
+        if (topbar) gsap.to(topbar, { height: on ? 0 : 'auto', duration: 0.45, ease: 'power2.inOut' });
+        if (row) gsap.to(row, { paddingTop: on ? 9 : 14, paddingBottom: on ? 9 : 14, duration: 0.45, ease: 'power2.out' });
+        if (logo) gsap.to(logo, { height: on ? (narrow ? 32 : 38) : (narrow ? 40 : 54), duration: 0.45, ease: 'power2.out' });
+        header.style.background = on ? 'rgba(248,245,241,0.95)' : 'rgba(248,245,241,0.42)';
+        header.style.borderBottomColor = on ? '#E6DCD1' : 'rgba(230,220,209,0.5)';
+        setTimeout(() => this.heroHeight(root), 500);
+      }
+    });
+  }
+
+  pinTreatments(root) {
+    const sec = root.querySelector('[data-hpin]');
+    const track = root.querySelector('[data-htrack]');
+    const hint = root.querySelector('[data-hhint]');
+    const label = hint && hint.querySelector('span:last-child');
+    if (!sec || !track) return;
+
+    gsap.from(root.querySelectorAll('[data-tcard]'), {
+      opacity: 0, y: 34, duration: 0.9, ease: 'power3.out', stagger: 0.1,
+      scrollTrigger: { trigger: sec, start: 'top 70%' }
+    });
+    if (hint) gsap.to(hint, { opacity: 0.3, duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+    if (this.reduced) {
+      if (label) label.textContent = 'Swipe to see all four';
+      return;
+    }
+    const mm = gsap.matchMedia();
+    this.mm = mm;
+    mm.add('(min-width: 1024px)', () => {
+      track.style.overflowX = 'visible';
+      if (label) label.textContent = 'Keep scrolling';
+      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth + 40);
+      const tween = gsap.to(track, {
+        x: () => -dist(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sec, start: 'top top', end: () => '+=' + (dist() + window.innerHeight * 0.5),
+          pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1
+        }
+      });
+      return () => {
+        tween.scrollTrigger && tween.scrollTrigger.kill();
+        tween.kill();
+        gsap.set(track, { x: 0, clearProps: 'transform' });
+        track.style.overflowX = 'auto';
+      };
+    });
+    mm.add('(max-width: 1023px)', () => {
+      track.style.overflowX = 'auto';
+      if (label) label.textContent = 'Swipe to see all four';
+    });
+  }
+
+  quotes(root) {
+    this.qEls = Array.from(root.querySelectorAll('[data-quote]'));
+    this.qImgs = Array.from(root.querySelectorAll('[data-qimg]'));
+    this.qPicks = Array.from(root.querySelectorAll('[data-qpick]'));
+    this.qMarks = Array.from(root.querySelectorAll('[data-qmark]'));
+    const wrap = root.querySelector('#words');
+    const start = () => {
+      clearInterval(this.qTimer);
+      this.qTimer = setInterval(() => this.goQuote(this.state.quote + 1), 7000);
+    };
+    start();
+    if (wrap) {
+      wrap.addEventListener('mouseenter', () => clearInterval(this.qTimer));
+      wrap.addEventListener('mouseleave', start);
+    }
+  }
+
+  goQuote(n) {
+    if (!this.qEls || !this.qEls.length) return;
+    const total = this.qEls.length;
+    const i = ((n % total) + total) % total;
+    const cur = this.state.quote;
+    if (i === cur) return;
+    const dir = n > cur ? 1 : -1;
+    if (window.gsap && !this.reduced) {
+      gsap.to(this.qEls[cur], { opacity: 0, y: -14 * dir, duration: 0.4, ease: 'power2.in' });
+      gsap.fromTo(this.qEls[i], { opacity: 0, y: 18 * dir }, { opacity: 1, y: 0, duration: 0.7, delay: 0.14, ease: 'power3.out' });
+      if (this.qImgs[cur]) gsap.to(this.qImgs[cur], { opacity: 0, duration: 0.6, ease: 'power2.inOut' });
+      if (this.qImgs[i]) gsap.fromTo(this.qImgs[i], { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' });
+    } else {
+      this.qEls.forEach((el, k) => { el.style.opacity = k === i ? '1' : '0'; });
+      this.qImgs.forEach((el, k) => { el.style.opacity = k === i ? '1' : '0'; });
+    }
+    this.setState({ quote: i }, () => {
+      this.qPicks.forEach((b, k) => { b.style.color = k === i ? '#16120F' : '#4A403A'; });
+      this.qMarks.forEach((m, k) => {
+        m.style.background = k === i ? '#16120F' : '#C4B6A8';
+        m.style.width = k === i ? '26px' : '12px';
+      });
+    });
+  }
+
+  mapHover(root) {
+    const map = root.querySelector('[data-map]');
+    if (!map) return;
+    const img = map.querySelector('[data-map-img]');
+    const pill = map.querySelector('[data-map-pill]');
+    const set = on => {
+      if (window.gsap && !this.reduced) gsap.to(img, { scale: on ? 1.035 : 1, duration: 0.9, ease: 'power3.out' });
+      if (pill) {
+        pill.style.background = on ? '#16120F' : '#F8F5F1';
+        pill.style.color = on ? '#F8F5F1' : '#16120F';
+        pill.style.transition = 'background .35s ease,color .35s ease';
+      }
+    };
+    map.addEventListener('mouseenter', () => set(true));
+    map.addEventListener('mouseleave', () => set(false));
+    map.addEventListener('focus', () => set(true));
+    map.addEventListener('blur', () => set(false));
+  }
+
+  anchors(root) {
+    root.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const target = id === 'top' ? root : root.querySelector('#' + id);
+        if (!target) return;
+        e.preventDefault();
+        this.hideDropdown(root);
+        setTimeout(() => this.scrollTo(target), 60);
+      });
+    });
+  }
+
+  scrollTo(target) {
+    const head = this.rootRef.current.querySelector('[data-headwrap]');
+    const off = (head ? head.offsetHeight : 70) + 8;
+    const y = target.getBoundingClientRect().top + window.pageYOffset - off;
+    if (this.lenis) this.lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: this.reduced ? 'auto' : 'smooth' });
+  }
+
+  smoothScroll() {
+    if (!window.Lenis || this.reduced) return;
+    try {
+      this.lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.4 });
+      this.lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => this.lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } catch (e) { this.lenis = null; }
+  }
+
+  lockScroll(on) {
+    if (this.lenis) { on ? this.lenis.stop() : this.lenis.start(); }
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+
+  openMenu() {
+    const root = this.rootRef.current;
+    const menu = root.querySelector('[data-menu]');
+    if (!menu) return;
+    menu.style.display = 'flex';
+    this.lockScroll(true);
+    if (window.gsap && !this.reduced) {
+      gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' });
+      gsap.fromTo(menu.querySelectorAll('[data-menu-links] a'), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, delay: 0.08, ease: 'power3.out' });
+    }
+  }
+
+  closeMenu() {
+    const root = this.rootRef.current;
+    const menu = root.querySelector('[data-menu]');
+    if (!menu || menu.style.display === 'none') return;
+    const done = () => { menu.style.display = 'none'; this.lockScroll(false); };
+    if (window.gsap && !this.reduced) gsap.to(menu, { opacity: 0, duration: 0.28, ease: 'power2.in', onComplete: done });
+    else done();
+  }
+
+  openBook() {
+    const root = this.rootRef.current;
+    const modal = root.querySelector('[data-modal]');
+    if (!modal) return;
+    this.closeMenu();
+    modal.style.display = 'flex';
+    this.lockScroll(true);
+    const bg = modal.querySelector('[data-modal-bg]');
+    const panel = modal.querySelector('[data-modal-panel]');
+    if (window.gsap && !this.reduced) {
+      gsap.to(bg, { opacity: 1, duration: 0.4, ease: 'power2.out' });
+      gsap.fromTo(panel, { opacity: 0, y: 26, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'power3.out' });
+    } else {
+      bg.style.opacity = '1';
+      panel.style.opacity = '1';
+    }
+    setTimeout(() => {
+      const first = modal.querySelector('[data-step="' + this.state.step + '"] button, [data-step="' + this.state.step + '"] input');
+      if (first) first.focus({ preventScroll: true });
+    }, 320);
+  }
+
+  closeBook() {
+    const root = this.rootRef.current;
+    const modal = root.querySelector('[data-modal]');
+    if (!modal || modal.style.display === 'none') return;
+    const bg = modal.querySelector('[data-modal-bg]');
+    const panel = modal.querySelector('[data-modal-panel]');
+    const done = () => { modal.style.display = 'none'; this.lockScroll(false); };
+    if (window.gsap && !this.reduced) {
+      gsap.to(panel, { opacity: 0, y: 18, duration: 0.3, ease: 'power2.in' });
+      gsap.to(bg, { opacity: 0, duration: 0.35, delay: 0.05, ease: 'power2.in', onComplete: done });
+    } else done();
+  }
+
+  renderVals() {
+    const names = { 1: 'Treatment', 2: 'Timing', 3: 'Details', 4: 'Confirm', 5: 'Done' };
+    const s = this.state.sel;
+    const when = [s.date ? this.prettyDate(s.date) : '', s.time || ''].filter(Boolean).join(' · ');
+    const contact = [s.name, s.phone, s.email].filter(Boolean).join(' · ');
+    return {
+      rootRef: this.rootRef,
+      stepNo: Math.min(this.state.step, 4),
+      stepName: names[this.state.step] || 'Treatment',
+      nextLabel: this.state.step === 4 ? 'Confirm booking' : 'Continue',
+      sTreatment: s.treatment ? (s.history ? s.treatment + ' · ' + s.history : s.treatment) : '—',
+      sPractitioner: s.practitioner || 'No preference',
+      sWhen: when || 'First available',
+      sContact: contact || '—',
+      pick: e => this.pick(e),
+      setField: e => this.setField(e),
+      next: () => this.next(),
+      back: () => this.back(),
+      restart: () => this.restart(),
+      jumpToBook: e => this.jumpToBook(e),
+      openBook: () => this.openBook(),
+      closeBook: () => this.closeBook(),
+      openMenu: () => this.openMenu(),
+      closeMenu: () => this.closeMenu(),
+      nextQuote: () => this.goQuote(this.state.quote + 1),
+      prevQuote: () => this.goQuote(this.state.quote - 1),
+      pickQuote: e => this.goQuote(parseInt(e.currentTarget.dataset.qpick, 10))
+    };
+  }
+
+  prettyDate(v) {
+    const d = new Date(v + 'T00:00:00');
+    if (isNaN(d)) return v;
+    return d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'long' });
+  }
+
+  pick(e) {
+    const btn = e.currentTarget;
+    const group = btn.dataset.opt;
+    const root = this.rootRef.current;
+    root.querySelectorAll('[data-opt="' + group + '"]').forEach(el => {
+      el.style.borderColor = '#DED4C9';
+      el.style.background = '#FFFFFF';
+      el.removeAttribute('data-sel');
+    });
+    btn.style.borderColor = '#16120F';
+    btn.style.background = '#F4EDE6';
+    btn.setAttribute('data-sel', '1');
+    this.setState(s => ({ sel: Object.assign({}, s.sel, { [group]: btn.dataset.value }) }));
+    this.error('');
+  }
+
+  setField(e) {
+    const el = e.currentTarget;
+    this.setState(s => ({ sel: Object.assign({}, s.sel, { [el.dataset.field]: el.value }) }));
+    this.error('');
+  }
+
+  error(msg) {
+    const el = this.rootRef.current && this.rootRef.current.querySelector('[data-err]');
+    if (!el) return;
+    el.textContent = msg || '';
+    if (msg && window.gsap) gsap.fromTo(el, { x: -6 }, { x: 0, duration: 0.4, ease: 'power2.out' });
+  }
+
+  validate(step) {
+    const s = this.state.sel;
+    if (step === 1 && !s.treatment) return 'Please choose what you would like to book.';
+    if (step === 3) {
+      if (!s.name) return 'We will need a name for the appointment.';
+      if (!s.phone && !s.email) return 'Please leave a mobile or an email so we can confirm.';
+    }
+    return '';
+  }
+
+  goStep(n) {
+    const root = this.rootRef.current;
+    const from = root.querySelector('[data-step="' + this.state.step + '"]');
+    const to = root.querySelector('[data-step="' + n + '"]');
+    if (!to) return;
+    const show = () => {
+      if (from) from.style.display = 'none';
+      to.style.display = 'flex';
+      if (window.gsap && !this.reduced) gsap.fromTo(to, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+      const bar = root.querySelector('[data-progress]');
+      if (bar) bar.style.width = Math.min(n, 4) / 4 * 100 + '%';
+      const back = root.querySelector('[data-back]');
+      if (back) {
+        const off = n <= 1 || n === 5;
+        back.style.opacity = off ? '0.35' : '1';
+        back.style.pointerEvents = off ? 'none' : 'auto';
+      }
+      const row = root.querySelector('[data-nav-row]');
+      if (row) row.style.display = n === 5 ? 'none' : 'flex';
+      const label = root.querySelector('[data-steplabel]');
+      if (label) label.style.opacity = n === 5 ? '0' : '1';
+      this.setState({ step: n });
+    };
+    if (from && window.gsap && !this.reduced) gsap.to(from, { opacity: 0, y: -12, duration: 0.26, ease: 'power2.in', onComplete: show });
+    else show();
+  }
+
+  next() {
+    const step = this.state.step;
+    const err = this.validate(step);
+    if (err) return this.error(err);
+    this.error('');
+    this.goStep(step === 4 ? 5 : step + 1);
+  }
+
+  back() { if (this.state.step > 1) this.goStep(this.state.step - 1); }
+
+  restart() {
+    const root = this.rootRef.current;
+    root.querySelectorAll('[data-opt]').forEach(el => {
+      el.style.borderColor = '#DED4C9';
+      el.style.background = '#FFFFFF';
+      el.removeAttribute('data-sel');
+    });
+    root.querySelectorAll('[data-field]').forEach(el => { el.value = ''; });
+    this.setState({ sel: {} }, () => this.goStep(1));
+  }
+
+  jumpToBook(e) {
+    const val = e.currentTarget.dataset.jump;
+    const person = e.currentTarget.dataset.jumpPerson;
+    const root = this.rootRef.current;
+    this.openBook();
+    if (this.state.step !== 1) this.goStep(1);
+    const btn = root.querySelector('[data-opt="treatment"][data-value="' + val + '"]');
+    if (btn) {
+      btn.click();
+      if (window.gsap && !this.reduced) gsap.fromTo(btn, { scale: 0.97 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' });
+    }
+    if (person) {
+      const p = root.querySelector('[data-opt="practitioner"][data-value="' + person + '"]');
+      if (p) p.click();
+    }
+  }
+
+  componentDidUpdate(prev) {
+    if (prev.accentColor !== this.props.accentColor && this.rootRef.current) {
+      this.rootRef.current.style.setProperty('--accent', this.accent);
+      this.paintAccent(this.rootRef.current);
+    }
+  }
+}
+</script>
+</body>
+</html>
