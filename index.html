@@ -218,7 +218,7 @@ img{max-width:100%}
           <span style="font-family:'Marcellus',Georgia,serif;font-size:13px;letter-spacing:.2em;color:#3B2C22">04</span>
           <h3 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(24px,2.2vw,34px);line-height:1.14;margin:0">Not sure yet? Start with a consultation.</h3>
           <p style="margin:0;font-size:15px;line-height:1.68;color:#3B2C22">Thirty minutes, free, and no treatment on the day unless you want it. We will look at your face together, talk about what is bothering you, and give you an honest answer about what will help — including when the answer is nothing.</p>
-          <button type="button" data-jump="Free consultation" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:#1A1410;border:1px solid #1A1410;color:#F5F0EA;padding:16px 24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease,transform .4s ease" style-hover="background:#000000;transform:translateY(-2px)">Book a free consult</button>
+          <button type="button" data-jump="Free consultation" data-jump-solid="1" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:#1A1410;border:1px solid #1A1410;color:#F5F0EA;padding:16px 24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease,transform .4s ease" style-hover="background:#000000;transform:translateY(-2px)">Book a free consult</button>
         </article>
       </div>
       <div data-hhint="1" style="padding:0 clamp(20px,4vw,56px);max-width:1280px;margin:0 auto;width:100%;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9A8E84">
@@ -278,8 +278,8 @@ img{max-width:100%}
               <h4 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(21px,1.8vw,27px);margin:0">Rhonda Ridley</h4>
               <p style="margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Cosmetic nurse injector · Founder</p>
               <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Known for a gentle hand and gradual, subtle work. Sees most first-time clients through their consultation and review.</p>
-              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px">
-                <a href="tel:0466722836" style="font-size:13px;letter-spacing:.06em;border-bottom:1px solid #D6C9BC;padding-bottom:3px" style-hover="border-color:#9E7B6B">0466 722 836</a>
+              <div data-contact-row="1" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:4px">
+                <a href="tel:0466722836" style="font-size:13px;letter-spacing:.06em;line-height:1;border-bottom:1px solid #D6C9BC" style-hover="border-color:#9E7B6B">0466 722 836</a>
                 <button type="button" data-jump="Free consultation" data-jump-person="Rhonda" onClick="{{ jumpToBook }}" style="background:transparent;border:0;border-bottom:1px solid #16120F;padding:0 0 5px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:border-color .3s ease,color .3s ease" style-hover="border-color:#9E7B6B;color:#9E7B6B">Book with Rhonda</button>
               </div>
             </div>
@@ -292,8 +292,8 @@ img{max-width:100%}
               <h4 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(21px,1.8vw,27px);margin:0">Katrina Keating</h4>
               <p style="margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058">Cosmetic nurse injector</p>
               <p style="margin:0;font-size:15px;line-height:1.7;color:#4A403A">Detail-focused with lip and cheek work, and the one to ask about hyperhidrosis. Evening appointments most weeks.</p>
-              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px">
-                <a href="tel:0402603941" style="font-size:13px;letter-spacing:.06em;border-bottom:1px solid #D6C9BC;padding-bottom:3px" style-hover="border-color:#9E7B6B">0402 603 941</a>
+              <div data-contact-row="1" style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:4px">
+                <a href="tel:0402603941" style="font-size:13px;letter-spacing:.06em;line-height:1;border-bottom:1px solid #D6C9BC" style-hover="border-color:#9E7B6B">0402 603 941</a>
                 <button type="button" data-jump="Free consultation" data-jump-person="Katrina" onClick="{{ jumpToBook }}" style="background:transparent;border:0;border-bottom:1px solid #16120F;padding:0 0 5px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:border-color .3s ease,color .3s ease" style-hover="border-color:#9E7B6B;color:#9E7B6B">Book with Katrina</button>
               </div>
             </div>
@@ -302,7 +302,7 @@ img{max-width:100%}
             <img src="uploads/elegance-logo-lotus-black.png" alt="Elegance Skin Clinic" style="height:66px;width:auto;align-self:flex-start;object-fit:contain;display:block;opacity:0.92">
             <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(18px,1.5vw,23px);line-height:1.34">One clinic, one standard, whichever of them you see.</p>
             <p style="margin:0;font-size:14px;line-height:1.7;color:#4A403A">Same products, same conservative approach, same two-week review. Ask for whoever has the time that suits you.</p>
-            <button type="button" data-jump="Free consultation" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:#16120F;border:1px solid #16120F;color:#F8F5F1;padding:15px 22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;transform:translateY(-2px)">No preference — book me in</button>
+            <button type="button" data-jump="Free consultation" data-jump-solid="1" onClick="{{ jumpToBook }}" style="margin-top:auto;align-self:start;background:#16120F;border:1px solid #16120F;color:#F8F5F1;padding:15px 22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .4s ease,transform .4s ease" style-hover="background:#9E7B6B;border-color:#9E7B6B;transform:translateY(-2px)">No preference — book me in</button>
           </article>
         </div>
       </div>
@@ -334,26 +334,26 @@ img{max-width:100%}
         </div>
 
         <div style="display:flex;flex-direction:column;justify-content:space-between;gap:clamp(24px,3vw,40px)">
-          <div data-qwrap="1" style="position:relative;flex:1;min-height:clamp(220px,24vw,300px)">
-            <blockquote data-quote="0" style="margin:0;position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
-              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+          <div data-qwrap="1" style="display:grid;grid-template-columns:1fr;align-items:stretch;flex:1">
+            <blockquote data-quote="0" style="margin:0;grid-area:1/1;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)">
+              <span aria-hidden="true" style="font-family:'Marcellus',Georgia,serif;font-size:40px;line-height:1;height:26px;color:#9E7B6B;display:block">“</span>
               <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">After extensive treatments over a period of time elsewhere, the results that I have seen in only a couple of appointments with Rhonda have completely exceeded my expectations.</p>
-              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">Tamara S. · Geelong</footer>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto;padding-top:8px">Tamara S. · Geelong</footer>
             </blockquote>
-            <blockquote data-quote="1" style="margin:0;position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
-              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+            <blockquote data-quote="1" style="margin:0;grid-area:1/1;opacity:0;pointer-events:none;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)">
+              <span aria-hidden="true" style="font-family:'Marcellus',Georgia,serif;font-size:40px;line-height:1;height:26px;color:#9E7B6B;display:block">“</span>
               <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">Rhonda has worked her magic so gradually and subtly that she has my full trust. I feel like I have gained back some confidence in my appearance.</p>
-              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">Tracey · Geelong</footer>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto;padding-top:8px">Tracey · Geelong</footer>
             </blockquote>
-            <blockquote data-quote="2" style="margin:0;position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
-              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+            <blockquote data-quote="2" style="margin:0;grid-area:1/1;opacity:0;pointer-events:none;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)">
+              <span aria-hidden="true" style="font-family:'Marcellus',Georgia,serif;font-size:40px;line-height:1;height:26px;color:#9E7B6B;display:block">“</span>
               <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">Rhonda was friendly, professional and informative which immediately put me at ease. I am immensely happy with the result.</p>
-              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">Isabella · Geelong</footer>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto;padding-top:8px">Isabella · Geelong</footer>
             </blockquote>
-            <blockquote data-quote="3" style="margin:0;position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,26px)">
-              <span style="font-family:'Marcellus',Georgia,serif;font-size:44px;line-height:0.6;color:#9E7B6B">“</span>
+            <blockquote data-quote="3" style="margin:0;grid-area:1/1;opacity:0;pointer-events:none;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)">
+              <span aria-hidden="true" style="font-family:'Marcellus',Georgia,serif;font-size:40px;line-height:1;height:26px;color:#9E7B6B;display:block">“</span>
               <p style="margin:0;font-family:'Marcellus',Georgia,serif;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-0.01em">I've been visiting skin clinics for many years and I am so glad that I have finally found you. Your gentle approach means there is minimal pain.</p>
-              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto">M.P. · Geelong</footer>
+              <footer style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B6058;margin-top:auto;padding-top:8px">M.P. · Geelong</footer>
             </blockquote>
           </div>
 
@@ -749,8 +749,16 @@ class Component extends DCLogic {
       qa('[data-jump]').forEach(el => {
         el.style.display = 'inline-flex';
         el.style.alignItems = 'center';
+        el.style.justifyContent = 'center';
         el.style.minHeight = stack ? '48px' : '44px';
-        el.style.padding = stack ? '12px 0' : '10px 0 8px';
+        el.style.padding = el.hasAttribute('data-jump-solid')
+          ? (mobile ? '15px 22px' : '16px 26px')
+          : (stack ? '12px 0' : '10px 0 8px');
+      });
+      qa('[data-contact-row] a').forEach(el => {
+        el.style.display = 'inline-flex';
+        el.style.alignItems = 'center';
+        el.style.minHeight = stack ? '48px' : '44px';
       });
       const dropdown = q('[data-dd-host]');
       if (dropdown) dropdown.style.display = stack ? 'none' : 'block';
@@ -762,10 +770,8 @@ class Component extends DCLogic {
         el.style.padding = mobile ? '17px 22px' : '19px 30px';
       });
 
-      const qwrap = q('[data-qwrap]');
-      if (qwrap) qwrap.style.minHeight = mobile ? '360px' : (stack ? '300px' : '');
       const qImgBox = q('[data-qimg]') && q('[data-qimg]').parentElement;
-      if (qImgBox) qImgBox.style.minHeight = mobile ? '320px' : '';
+      if (qImgBox) qImgBox.style.minHeight = mobile ? '340px' : (stack ? '400px' : '');
 
       const map = q('[data-map]');
       if (map) map.style.aspectRatio = mobile ? '4/3' : (stack ? '16/9' : '21/7');
@@ -955,29 +961,39 @@ class Component extends DCLogic {
     this.qImgs = Array.from(root.querySelectorAll('[data-qimg]'));
     this.qPicks = Array.from(root.querySelectorAll('[data-qpick]'));
     this.qMarks = Array.from(root.querySelectorAll('[data-qmark]'));
+    this.qIndex = 0;
     const wrap = root.querySelector('#words');
-    const start = () => {
-      clearInterval(this.qTimer);
-      this.qTimer = setInterval(() => this.goQuote(this.state.quote + 1), 7000);
-    };
-    start();
+    this.startQuoteTimer();
     if (wrap) {
       wrap.addEventListener('mouseenter', () => clearInterval(this.qTimer));
-      wrap.addEventListener('mouseleave', start);
+      wrap.addEventListener('mouseleave', () => this.startQuoteTimer());
     }
+  }
+
+  startQuoteTimer() {
+    clearInterval(this.qTimer);
+    this.qTimer = setInterval(() => this.goQuote((this.qIndex || 0) + 1), 7000);
   }
 
   goQuote(n) {
     if (!this.qEls || !this.qEls.length) return;
     const total = this.qEls.length;
     const i = ((n % total) + total) % total;
-    const cur = this.state.quote;
+    const cur = typeof this.qIndex === 'number' ? this.qIndex : 0;
     if (i === cur) return;
     const dir = n > cur ? 1 : -1;
+    this.qIndex = i;
+    this.startQuoteTimer();
+    this.qEls.forEach((el, k) => { el.style.pointerEvents = k === i ? 'auto' : 'none'; });
     if (window.gsap && !this.reduced) {
-      gsap.to(this.qEls[cur], { opacity: 0, y: -14 * dir, duration: 0.4, ease: 'power2.in' });
+      const others = this.qEls.filter((_, k) => k !== i);
+      const otherImgs = this.qImgs.filter((_, k) => k !== i);
+      gsap.killTweensOf(this.qEls.concat(this.qImgs));
+      gsap.set(others, { opacity: 0 });
+      gsap.set(otherImgs, { opacity: 0 });
+      gsap.fromTo(this.qEls[cur], { opacity: 1 }, { opacity: 0, y: -14 * dir, duration: 0.4, ease: 'power2.in' });
       gsap.fromTo(this.qEls[i], { opacity: 0, y: 18 * dir }, { opacity: 1, y: 0, duration: 0.7, delay: 0.14, ease: 'power3.out' });
-      if (this.qImgs[cur]) gsap.to(this.qImgs[cur], { opacity: 0, duration: 0.6, ease: 'power2.inOut' });
+      if (this.qImgs[cur]) gsap.fromTo(this.qImgs[cur], { opacity: 1 }, { opacity: 0, duration: 0.6, ease: 'power2.inOut' });
       if (this.qImgs[i]) gsap.fromTo(this.qImgs[i], { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' });
     } else {
       this.qEls.forEach((el, k) => { el.style.opacity = k === i ? '1' : '0'; });
